@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY PROFILE | TEAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Kanit',sans-serif;background:#080b18;color:white}
+button,input{font-family:inherit}
+button{cursor:pointer;border:0}
+:root{--cyan:#00e5ff;--purple:#a78bfa;--panel:#131c33}
+header{padding:18px 7%;background:#10162a;border-bottom:1px solid #293b5d;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:700;color:var(--cyan)}
+nav a{color:white;text-decoration:none;margin:0 10px}
+nav a:hover{color:var(--cyan)}
+.action{background:var(--cyan);color:#080b18;padding:10px 22px;border-radius:25px;font-weight:600}
+.action:hover{box-shadow:0 0 20px #00e5ff77}
+main{min-height:80vh}
+.page{display:none}
+.page.active{display:block}
+.hero{min-height:75vh;display:flex;align-items:center;justify-content:center;gap:55px;padding:60px 10%;flex-wrap:wrap;background:radial-gradient(circle at top right,#182c56,#080b18 65%)}
+.hero img{width:230px;height:230px;border-radius:50%;object-fit:cover;border:5px solid var(--cyan);box-shadow:0 0 35px #00e5ff66}
+.hero-text{max-width:550px}
+.hero h3{color:var(--cyan)}
+.hero h1{font-size:40px;margin:12px 0}
+.hero p{color:#bac5da;line-height:1.9}
+.title{text-align:center;color:var(--cyan);font-size:32px;margin-bottom:35px}
+.members{padding:65px 10%}
+.member-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;max-width:900px;margin:auto}
+.member-card{background:var(--panel);border:1px solid #293b5d;border-radius:22px;padding:30px;text-align:center;transition:.3s}
+.member-card:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 0 25px #00e5ff33}
+.member-card img{width:165px;height:165px;border-radius:50%;object-fit:cover;border:4px solid var(--cyan);margin-bottom:15px}
+.member-card h2{color:var(--cyan);margin-bottom:8px}
+.member-card p{color:#bac5da;margin-bottom:18px}
+.profile-content{max-width:950px;margin:auto;padding:55px 8%}
+.profile-top{text-align:center;background:var(--panel);padding:35px;border:1px solid #293b5d;border-radius:22px}
+.profile-top img{width:190px;height:190px;border-radius:50%;object-fit:cover;border:5px solid var(--cyan);box-shadow:0 0 25px #00e5ff55;margin-bottom:15px}
+.profile-top h1{color:var(--cyan);margin:10px}
+.profile-top p{color:#bac5da;line-height:1.9}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:25px}
+.info-box{background:var(--panel);border:1px solid #293b5d;padding:25px;border-radius:15px}
+.info-box h3{color:var(--cyan);margin-bottom:10px}
+.info-box p{color:#bac5da;line-height:1.8}
+
+/* SCHOOL */
+.school-link{
+display:inline-block;
+color:#00e5ff;
+text-decoration:none;
+margin-top:7px;
+border-bottom:1px solid #00e5ff66;
+transition:.3s;
+}
+.school-link:hover{color:#a78bfa;border-color:#a78bfa}
+.map-button{
+display:inline-block;
+background:#172b48;
+color:#00e5ff;
+padding:9px 16px;
+border-radius:10px;
+text-decoration:none;
+margin-top:12px;
+border:1px solid #00e5ff55;
+}
+.map-button:hover{background:#00e5ff;color:#080b18}
+.school-image{
+width:100%;
+height:210px;
+object-fit:cover;
+border-radius:12px;
+margin:12px 0;
+border:2px solid #00e5ff66;
+transition:.3s;
+}
+.school-image:hover{
+transform:scale(1.02);
+box-shadow:0 0 18px #00e5ff55;
+}
+.school-name{color:#fff;font-size:17px;font-weight:500}
+
+/* BACK BUTTON */
+.back{background:#263550;color:white;padding:10px 22px;border-radius:25px;margin-bottom:25px}
+.back:hover{background:var(--cyan);color:#080b18}
+footer{text-align:center;padding:25px;background:#10162a;color:#8291aa}
+
+/* AUTH */
+#authPage{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,#182c56,#080b18 65%)}
+#authPage.active{display:flex}
+.auth-box{width:100%;max-width:410px;background:var(--panel);padding:35px;border:1px solid var(--cyan);border-radius:22px;box-shadow:0 0 35px #00e5ff22}
+.auth-box h1{text-align:center;color:var(--cyan);margin-bottom:8px}
+.auth-box .sub{text-align:center;color:#bac5da;margin-bottom:25px}
+.auth-box input{width:100%;padding:14px;margin-bottom:15px;background:#080b18;border:1px solid #344566;border-radius:10px;color:white;outline:none}
+.auth-box input:focus{border-color:var(--cyan)}
+.auth-box button.submit{width:100%;padding:13px;background:var(--cyan);color:#080b18;font-size:17px;font-weight:600;border-radius:10px}
+.switch{text-align:center;color:#bac5da;margin-top:20px}
+.switch span{color:var(--cyan);cursor:pointer}
+#message{text-align:center;color:#ff7777;margin-top:15px;font-size:14px}
+
+@media(max-width:650px){
+header{justify-content:center}
+nav{width:100%;text-align:center}
+nav a{margin:0 5px;font-size:13px}
+.hero h1{font-size:29px}
+.member-grid,.info-grid{grid-template-columns:1fr}
+.school-image{height:190px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="authPage" class="active">
+<div class="auth-box">
+<h1 id="authTitle">WELCOME BACK</h1>
+<p class="sub" id="authSub">เข้าสู่ระบบเพื่อดูโปรไฟล์สมาชิก</p>
+
+<div id="loginForm">
+<input id="loginUser" placeholder="อีเมลหรือชื่อผู้ใช้">
+<input id="loginPass" type="password" placeholder="รหัสผ่าน">
+<button class="submit" onclick="login()">เข้าสู่ระบบ</button>
+<p class="switch">ยังไม่มีบัญชี? <span onclick="showRegister()">สมัครสมาชิก</span></p>
+</div>
+
+<div id="registerForm" style="display:none">
+<input id="regName" placeholder="ชื่อ-นามสกุล">
+<input id="regEmail" type="email" placeholder="อีเมล">
+<input id="regPass" type="password" placeholder="รหัสผ่านอย่างน้อย 6 ตัว">
+<button class="submit" onclick="register()">สมัครสมาชิก</button>
+<p class="switch">มีบัญชีแล้ว? <span onclick="showLogin()">เข้าสู่ระบบ</span></p>
+</div>
+<p id="message"></p>
+</div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="website" style="display:none">
+
+<header>
+<div class="logo">MY PROFILE.</div>
+<nav>
+<a href="#" onclick="showPage('home')">หน้าแรก</a>
+<a href="#" onclick="showPage('members')">สมาชิก</a>
+</nav>
+<div>
+<span id="welcomeUser" style="color:#00e5ff;margin-right:10px"></span>
+<button class="action" onclick="logout()">ออกจากระบบ</button>
+</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="hero">
+<img src="https://placehold.co/400x400/131c33/00e5ff?text=OUR+TEAM" alt="Team">
+<div class="hero-text">
+<h3>WELCOME TO OUR WEBSITE</h3>
+<h1>OUR PROFILE TEAM</h1>
+<p>ยินดีต้อนรับเข้าสู่เว็บไซต์แนะนำตัวของพวกเรา พบกับสมาชิกทั้ง 2 คน พร้อมประวัติส่วนตัว ความสามารถ และประวัติการศึกษา</p>
+<br>
+<button class="action" onclick="showPage('members')">ดูสมาชิกทั้งหมด</button>
+</div>
+</div>
+</div>
+
+<!-- MEMBERS -->
+<div id="members" class="page">
+<section class="members">
+<h1 class="title">OUR MEMBERS</h1>
+<div class="member-grid">
+
+<div class="member-card">
+<img src="fff.jpg" alt="Member 1">
+<h2>apiwat khamdit</h2>
+<p>MEMBER 01</p>
+<button class="action" onclick="openProfile(1)">ดูโปรไฟล์</button>
+</div>
+
+<div class="member-card">
+<img src="dddd.jpg" alt="Member 2">
+<h2>Natthaphong Chomammarit</h2>
+<p>MEMBER 02</p>
+<button class="action" onclick="openProfile(2)">ดูโปรไฟล์</button>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- PROFILE PERSON 1 -->
+<div id="profile1" class="page">
+<div class="profile-content">
+<button class="back" onclick="showPage('members')">← กลับไปหน้าสมาชิก</button>
+
+<div class="profile-top">
+<img src="fff.jpg" alt="Member 1">
+<h1>apiwat khamdit</h1>
+<p>MEMBER 01 | MY PROFILE</p>
+<p>สวัสดีครับ ยินดีต้อนรับเข้าสู่หน้าโปรไฟล์ส่วนตัวของผม</p>
+</div>
+
+<div class="info-grid">
+
+<div class="info-box">
+<h3>👤 ประวัติส่วนตัว</h3>
+<p>
+ชื่อ: apiwat khamdit<br>
+ชื่อเล่น: อั้ม<br>
+อายุ: 18 ปี<br>
+สถานศึกษา:
+<a class="school-link" href="https://www.google.com/maps/search/?api=1&query=วิทยาลัยเทคนิคนครสวรรค์" target="_blank" rel="noopener">วิทยาลัยเทคนิคนครสวรรค์ ↗</a>
+</p>
+<a class="map-button" href="https://www.google.com/maps/search/?api=1&query=วิทยาลัยเทคนิคนครสวรรค์" target="_blank" rel="noopener">📍 เปิด Google Maps</a>
+</div>
+
+<div class="info-box">
+<h3>🎓 ประวัติการศึกษา</h3>
+
+<p class="school-name">โรงเรียนปัจจุบัน: วิทยาลัยเทคนิคนครสวรรค์</p>
+<img class="school-image" src="jj.png" alt="วิทยาลัยเทคนิคนครสวรรค์">
+<a class="school-link" href="https://www.google.com/maps/search/?api=1&query=วิทยาลัยเทคนิคนครสวรรค์" target="_blank" rel="noopener">📍 ดูแผนที่โรงเรียนปัจจุบัน ↗</a>
+
+<br><br>
+
+<p class="school-name">โรงเรียนที่ผ่านมา: โรงเรียนพยุหะวิทยา</p>
+<img class="school-image" src="ggg.jpg" alt="โรงเรียนพยุหะวิทยา">
+<a class="school-link" href="https://www.google.com/maps/search/?api=1&query=โรงเรียนพยุหะวิทยา" target="_blank" rel="noopener">📍 ดูแผนที่โรงเรียนเดิม ↗</a>
+</div>
+
+<div class="info-box">
+<h3>🎯 งานอดิเรก</h3>
+<p>เล่นเกม ฟังเพลง ดูหนัง ออกกำลังกาย เดินเล่น</p>
+</div>
+
+<div class="info-box">
+<h3>💻 ความสามารถ</h3>
+<p>คอมพิวเตอร์ การเขียนโปรแกรม และเทคโนโลยี</p>
+</div>
+
+<div class="info-box">
+<h3>🌟 ความใฝ่ฝัน</h3>
+<p>ฝันให้สูงเดี๋ยวสมองก็พาไปเอง</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- PROFILE PERSON 2 -->
+<div id="profile2" class="page">
+<div class="profile-content">
+<button class="back" onclick="showPage('members')">← กลับไปหน้าสมาชิก</button>
+
+<div class="profile-top">
+<img src="dddd.jpg" alt="Member 2">
+<h1>Natthaphong Chomammarit</h1>
+<p>MEMBER 02 | MY PROFILE</p>
+<p>สวัสดีครับ ยินดีต้อนรับเข้าสู่หน้าโปรไฟล์ส่วนตัวของผม</p>
+</div>
+
+<div class="info-grid">
+
+<div class="info-box">
+<h3>👤 ประวัติส่วนตัว</h3>
+<p>
+ชื่อ: Natthaphong Chomammarit<br>
+ชื่อเล่น: โต๋<br>
+อายุ: 19 ปี<br>
+สถานศึกษา:
+<a class="school-link" href="https://www.google.com/maps/search/?api=1&query=วิทยาลัยเทคนิคนครสวรรค์" target="_blank" rel="noopener">วิทยาลัยเทคนิคนครสวรรค์ ↗</a>
+</p>
+<a class="map-button" href="https://www.google.com/maps/search/?api=1&query=วิทยาลัยเทคนิคนครสวรรค์" target="_blank" rel="noopener">📍 เปิด Google Maps</a>
+</div>
+
+<div class="info-box">
+<h3>🎓 ประวัติการศึกษา</h3>
+
+<p class="school-name">โรงเรียนปัจจุบัน: วิทยาลัยเทคนิคนครสวรรค์</p>
+<img class="school-image" src="jj.png" alt="วิทยาลัยเทคนิคนครสวรรค์">
+<a class="school-link" href="https://www.google.com/maps/search/?api=1&query=วิทยาลัยเทคนิคนครสวรรค์" target="_blank" rel="noopener">📍 ดูแผนที่โรงเรียนปัจจุบัน ↗</a>
+
+<br><br>
+
+<p class="school-name">โรงเรียนที่ผ่านมา: โรงเรียนพยุหะวิทยา</p>
+<img class="school-image" src="ggg.jpg" alt="โรงเรียนพยุหะวิทยา">
+<a class="school-link" href="https://www.google.com/maps/search/?api=1&query=โรงเรียนพยุหะวิทยา" target="_blank" rel="noopener">📍 ดูแผนที่โรงเรียนเดิม ↗</a>
+</div>
+
+<div class="info-box">
+<h3>🎯 งานอดิเรก</h3>
+<p>เล่นเกม ฟังเพลง ดูหนัง เล่นกีฬา</p>
+</div>
+
+<div class="info-box">
+<h3>💻 ความสามารถ</h3>
+<p>การออกแบบ การใช้คอมพิวเตอร์ และเทคโนโลยี</p>
+</div>
+
+<div class="info-box">
+<h3>🌟 ความใฝ่ฝัน</h3>
+<p>อยากได้คนเก่ากลับมา</p>
+</div>
+
+</div>
+</div>
+</div>
+
+</main>
+<footer>© 2026 MY PROFILE | OUR TEAM</footer>
+</div>
+
+<script>
+function showLogin(){
+document.getElementById("loginForm").style.display="block";
+document.getElementById("registerForm").style.display="none";
+document.getElementById("authTitle").textContent="WELCOME BACK";
+document.getElementById("authSub").textContent="เข้าสู่ระบบเพื่อดูโปรไฟล์สมาชิก";
+document.getElementById("message").textContent="";
+document.getElementById("message").style.color="#ff7777";
+}
+
+function showRegister(){
+document.getElementById("loginForm").style.display="none";
+document.getElementById("registerForm").style.display="block";
+document.getElementById("authTitle").textContent="CREATE ACCOUNT";
+document.getElementById("authSub").textContent="สมัครสมาชิกเพื่อเข้าใช้งาน";
+document.getElementById("message").textContent="";
+}
+
+function register(){
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim().toLowerCase();
+let pass=document.getElementById("regPass").value;
+let msg=document.getElementById("message");
+
+if(!name||!email||!pass){msg.textContent="กรุณากรอกข้อมูลให้ครบ";return}
+if(pass.length<6){msg.textContent="รหัสผ่านต้องมีอย่างน้อย 6 ตัว";return}
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+if(users.some(u=>u.email===email)){msg.textContent="อีเมลนี้ถูกใช้งานแล้ว";return}
+
+users.push({name,email,password:pass});
+localStorage.setItem("users",JSON.stringify(users));
+msg.style.color="#00ff99";
+msg.textContent="สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ";
+setTimeout(showLogin,1200);
+}
+
+function login(){
+let username=document.getElementById("loginUser").value.trim().toLowerCase();
+let pass=document.getElementById("loginPass").value;
+let users=JSON.parse(localStorage.getItem("users"))||[];
+let user=users.find(u=>(u.email===username||u.name.toLowerCase()===username)&&u.password===pass);
+
+if(!user){
+document.getElementById("message").textContent="ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+return;
+}
+
+localStorage.setItem("currentUser",user.email);
+enterWebsite(user);
+}
+
+function enterWebsite(user){
+document.getElementById("authPage").classList.remove("active");
+document.getElementById("website").style.display="block";
+document.getElementById("welcomeUser").textContent="สวัสดี "+user.name;
+showPage("home");
+}
+
+function showPage(id){
+if(!localStorage.getItem("currentUser")){
+document.getElementById("website").style.display="none";
+document.getElementById("authPage").classList.add("active");
+return;
+}
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+
+function openProfile(number){
+if(!localStorage.getItem("currentUser"))return;
+showPage("profile"+number);
+}
+
+function logout(){
+localStorage.removeItem("currentUser");
+document.getElementById("website").style.display="none";
+document.getElementById("authPage").classList.add("active");
+document.getElementById("loginUser").value="";
+document.getElementById("loginPass").value="";
+showLogin();
+}
+
+function checkSession(){
+let email=localStorage.getItem("currentUser");
+let users=JSON.parse(localStorage.getItem("users"))||[];
+let user=users.find(u=>u.email===email);
+
+if(user){
+enterWebsite(user);
+}else{
+localStorage.removeItem("currentUser");
+document.getElementById("authPage").classList.add("active");
+document.getElementById("website").style.display="none";
+}
+}
+
+checkSession();
+</script>
+
+</body>
+</html>
